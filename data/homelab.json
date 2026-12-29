@@ -1,0 +1,95 @@
+{
+  "showDraftNotes": false,
+  "links": [
+    ["modem", "router"],
+    ["router", "optiplex"],
+    ["router", "nas"]
+  ],
+  "decor": [
+    { "id": "decorbox", "label": "LEGO Soundwave", "short": "soundwave", "role": "Shelf decor", "summary": "Stylish LEGO. No ports, no uptime, just looks good on the rack.",
+      "texture": "decor-front", "size": [17.5, 12, 8], "color": "#093153" }
+  ],
+  "devices": [
+    {
+      "id": "optiplex",
+      "name": "Dell OptiPlex 7050",
+      "short": "OptiPlex",
+      "role": "Proxmox virtualization host",
+      "status": "running",
+      "summary": "A retired office desktop that now runs Proxmox. Every service gets its own LXC container or VM, so they can be maintained independently from each other on one PVE dashboard.",
+      "specs": { "CPU": "Intel Core i7-7700", "Memory": "32 GB", "Storage": "NVMe, plus an HDD", "Hypervisor": "Proxmox VE" },
+      "runs": ["Security Onion", "Home Assistant", "Paperless-ngx", "AdGuard Home", "Jellyfin", "Forgejo", "Audiobookshelf", "Calibre-Web", "Homepage", "Donetick", "Memos", "Minecraft"],
+      "past": {
+        "title": "Isolated malware analysis lab",
+        "body": "Before the current setup, my Proxmox lab was built for malware analysis: pfSense walled off an isolated virtual network where REMnux and FLARE VM could detonate and dissect samples, with MinIO for storage and MISP for threat intel.",
+        "runs": ["pfSense", "REMnux", "FLARE VM", "MinIO", "MISP"]
+      }
+    },
+    {
+      "id": "nas",
+      "name": "Synology RS816",
+      "short": "NAS",
+      "role": "Network storage",
+      "status": "running",
+      "summary": "A 4-bay rack-mount NAS living on a bamboo shelf. It holds the media and book libraries that the services on the OptiPlex read from.",
+      "specs": { "Form factor": "1U rack-mount", "Bays": "4", "Capacity": "16 TB" }
+    },
+    {
+      "id": "fortigate",
+      "name": "Fortinet FortiGate 100E",
+      "short": "FortiGate",
+      "role": "Enterprise firewall",
+      "status": "spare",
+      "summary": "An enterprise firewall I haven't put to use yet.",
+      "specs": { "Form factor": "1U rack-mount", "Ports": "2 WAN, DMZ, management, 2 HA, 16 LAN, 2 SFP" },
+      "past": { "title": "Where it came from", "body": "I picked it up second-hand before it went in the trash." }
+    },
+    {
+      "id": "powerconnect",
+      "name": "Dell PowerConnect 2848",
+      "short": "PowerConnect",
+      "role": "48-port gigabit switch",
+      "status": "spare",
+      "summary": "A 48-port switch that's more than this shelf needs day to day, so it stays powered off until a project calls for it.",
+      "specs": { "Form factor": "1U rack-mount", "Ports": "48 gigabit, 4 shared with SFP" },
+      "past": { "title": "What I've used it for", "body": "Added VLANs and network segmentation for my old malware analysis setup." }
+    },
+    {
+      "id": "n2048",
+      "name": "Dell N2048",
+      "short": "N2048",
+      "role": "48-port managed switch",
+      "status": "spare",
+      "summary": "A second 48-port switch. The shelf is full, so it leans against the side.",
+      "specs": { "Form factor": "1U rack-mount", "Ports": "48 gigabit, 2 SFP+" },
+      "past": { "title": "What I've used it for", "body": "Hands-on networking practice, in case I decide to take the CCNA." }
+    },
+    {
+      "id": "router",
+      "name": "TP-Link Wi-Fi router",
+      "short": "Router",
+      "role": "Routing and Wi-Fi",
+      "status": "running",
+      "summary": "Sits between the modem and everything else, handling routing and Wi-Fi for the apartment.",
+      "specs": { "Antennas": "4 external" }
+    },
+    {
+      "id": "modem",
+      "name": "Netgear Nighthawk modem",
+      "short": "Modem",
+      "role": "Internet uplink",
+      "status": "running",
+      "summary": "A standard modem that takes a coax input and sends data to the router one shelf up.",
+      "specs": {}
+    },
+    {
+      "id": "printer",
+      "name": "HP ENVY 6452e",
+      "short": "Printer",
+      "role": "Printer and scanner",
+      "status": "running",
+      "summary": "For anything and everything on paper. It's paired with Paperless-ngx on the OptiPlex, which turns scanned documents into a searchable archive.",
+      "specs": { "Type": "All-in-one inkjet" }
+    }
+  ]
+}

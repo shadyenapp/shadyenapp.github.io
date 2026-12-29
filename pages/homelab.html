@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homelab | Hayden Sapp</title>
+    <meta name="description" content="An interactive 3D model of Hayden Sapp's homelab: the real shelf, the real hardware, and what each piece does.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/homelab.css">
+    <!-- Lets homelab.js write `import ... from "three"` with no build step -->
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+    </script>
+</head>
+<body class="antialiased" data-root="../">
+
+    <div class="bg-fx">
+        <div class="bg-glow one"></div>
+        <div class="bg-glow two"></div>
+    </div>
+
+    <header class="nav-shell sticky top-0 z-40">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="../index.html" class="text-lg font-bold text-white font-mono">hayden<span class="text-gradient">@</span>sapp<span class="text-gray-500">:~$</span></a>
+            <a href="../index.html" class="back-link">&larr; back to portfolio</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-10">
+        <p class="section-eyebrow">Homelab</p>
+        <h1 class="text-3xl md:text-4xl font-bold text-white mt-2">My lab, as it sits on the shelf</h1>
+        <p class="text-gray-400 mt-3 max-w-2xl">Second-hand and repurposed hardware on a bamboo shelf, modeled from photos. Fully interactive, select a device to see its current and past functions.</p>
+
+        <div class="lab">
+            <div class="lab-stage" id="stage">
+                <canvas id="lab-canvas" role="img" aria-label="3D model of the homelab shelf. The same information is in the hardware list below."></canvas>
+                <div class="lab-modes" role="group" aria-label="Time period">
+                    <button type="button" data-mode="now" aria-pressed="true">Now</button>
+                    <button type="button" data-mode="past" aria-pressed="false">Past</button>
+                </div>
+                <div class="lab-tools">
+                    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+                    <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+                    <button type="button" id="reset">Reset</button>
+                </div>
+                <div class="lab-tip" id="tip" hidden></div>
+                <p class="lab-msg" id="msg">Loading the shelf&hellip;</p>
+            </div>
+            <div class="lab-chips" id="chips" role="group" aria-label="Devices"></div>
+            <aside class="terminal lab-panel" aria-live="polite">
+                <div class="terminal-bar">
+                    <span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span>
+                    <span class="ml-2 text-xs text-gray-500 font-mono" id="panel-title">homelab</span>
+                </div>
+                <div class="lab-panel-body" id="panel"></div>
+            </aside>
+        </div>
+
+        <h2 class="text-xl font-bold text-white mt-16 mb-5">Hardware list</h2>
+        <div id="lab-list" class="lab-list"></div>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+    <script type="module" src="../assets/js/homelab.js"></script>
+</body>
+</html>
